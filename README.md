@@ -74,7 +74,7 @@ The ALB health-checks a liveness-only /health endpoint; no dependency checks, so
 
 ### Deployment pipeline
 ```
-push to main -> 95 tests -> image built (Dockerfile.prod) -> tagged sha + latest -> push to ECR -> new deployment forced on the ECS service -> waits for service stability; auto-rollback on failure.
+push to main -> 95 tests -> if deploys are enabled: image built (Dockerfile.prod) -> tagged sha + latest -> push to ECR -> new deployment forced on the ECS service -> waits for service stability
 ```
 
 This repository keeps no AWS secrets; each workflow run presents a GitHub-signed identity token to AWS STS and receives temporary credentials, via an IAM role whose trust policy only accepts this repo's main branch.
